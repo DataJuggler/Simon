@@ -19,9 +19,9 @@ using System.Text;
 using System.Reflection;
 using ExcelVoice = Simon.Objects.Voice;
 using DataJuggler.Excelerate;
-// using DataAccessComponent.DataGateway;
-// using Connection = DataAccessComponent.Connection;
-// using DataAccessComponent.Connection;
+using DataAccessComponent.DataGateway;
+using Connection = DataAccessComponent.Connection;
+using DataAccessComponent.Connection;
 
 #endregion
 
@@ -72,6 +72,7 @@ namespace Simon
         {
             // locals
             bool saved;
+
             string key = EnvironmentVariableHelper.GetEnvironmentVariableValue("SpeechKey", EnvironmentVariableTarget.Machine);
             string region = EnvironmentVariableHelper.GetEnvironmentVariableValue("SpeechRegion", EnvironmentVariableTarget.Machine);
 
@@ -92,13 +93,17 @@ namespace Simon
                 foreach (VoiceInfo tempVoice in voices)
                 {
                     sb.Append(tempVoice.LocalName);
-                    sb.Append(Environment.NewLine);
+                    sb.Append(",");
+                    sb.Append(tempVoice.Locale);
+                    sb.Append(Environment.NewLine);                    
                 }
 
                 Clipboard.SetText(sb.ToString());
 
                 // Create a new instance of a 'Gateway' object.
-                // Gateway gateway = new Gateway(ConnectionConstants.Name);
+                Gateway gateway = new Gateway(ConnectionConstants.Name);
+
+                
 
                 // Iterate the collection of VoiceInfo objects
                 foreach (VoiceInfo voiceInfo in voices)
@@ -119,42 +124,44 @@ namespace Simon
                     voice.Gender = gender;
 
                     // Check if this voice exists
-                    // Voice existingVoice = gateway.FindVoiceByFullName(voice.FullName);
+                    Voice existingVoice = gateway.FindVoiceByFullName(voice.FullName);
 
                     // Is this a new voice?
-                    // if (NullHelper.IsNull(existingVoice))
-                    // {
+                    if (NullHelper.IsNull(existingVoice))
+                    {
                         // Save the new voice
 
                         // Set the Gender
-                        // voice.Gender = gender;
+                        voice.Gender = gender;
 
                         // Is this voice a Dragon
-                        // voice.IsDragon = voice.Name.Contains("Dragon");
+                        voice.IsDragon = voice.Name.Contains("Dragon");
 
                         // Save this voice
-                        // saved = gateway.SaveVoice(ref voice);
-                    // }
-                    // else
-                    // {
+                        saved = gateway.SaveVoice(ref voice);
+                    }
+                    else
+                    {
                         // Save the existing voice for IsDragon
 
                         // Set the Gender
-                        // existingVoice.Gender = gender;
+                        existingVoice.Gender = gender;
 
                         // Is this voice a Dragon
-                        // voice.IsDragon = voice.Name.Contains("Dragon");
+
+                        voice.IsDragon = voice.Name.Contains("Dragon");
 
                         // Save this existingVoice
-                        // saved = gateway.SaveVoice(ref existingVoice);
-                    // }
+
+                        saved = gateway.SaveVoice(ref existingVoice);
+                     }
 
                     // if the save failed
-                    // if (!saved)
-                    // {
+                    if (!saved)
+                    {
                         // For debugging only
-                        // Exception error = gateway.GetLastException();
-                    // }
+                        Exception error = gateway.GetLastException();
+                    }
                 }
 
                 // Set the text
@@ -755,10 +762,10 @@ namespace Simon
             char comma = ',';
 
             // Create a new instance of a 'Gateway' object.
-            // Gateway gateway = new Gateway(ConnectionConstants.Name);
+            Gateway gateway = new Gateway(ConnectionConstants.Name);
 
             // Load all the voices
-            // Voices = gateway.LoadVoices();
+            Voices = gateway.LoadVoices();
 
             // if my machine (database loaded voices)
             if (ListHelper.HasOneOrMoreItems(Voices))

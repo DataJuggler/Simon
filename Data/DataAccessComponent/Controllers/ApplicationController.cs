@@ -29,8 +29,7 @@ namespace DataAccessComponent.Controllers
         private bool connectionTested;        
         private AuthenticationManager loginManager;        
         private SystemController systemController;
-        private DataBridgeManager dataBridge;
-        private Exception exception;
+        private DataBridgeManager dataBridge;        
         private string connectionName;
         #endregion
 
@@ -101,6 +100,9 @@ namespace DataAccessComponent.Controllers
                 }
                 catch (Exception exception)
                 {
+                    // pass back the error
+                    error = exception;
+
                     // Log the error
                     ErrorHandler.LogError("TestDatabaseConnection", "ApplicationController", exception);
                 }

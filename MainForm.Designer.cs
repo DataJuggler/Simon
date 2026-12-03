@@ -27,6 +27,7 @@ namespace Simon
         private DataJuggler.Win.Controls.LabelTextBoxControl TextToSpeakTextBox;
         private DataJuggler.Win.Controls.Button GetVoicesButton;
         private DataJuggler.Win.Controls.Button SpeakButton;
+        private DataJuggler.Win.Controls.LabelCheckBoxControl DragonCheckBox;
         private DataJuggler.Win.Controls.LabelComboBoxControl VoiceComboBox;
         private DataJuggler.Win.Controls.Button WriteVoicesButton;
         private DataJuggler.Win.Controls.LabelTextBoxControl OutputFileControl;
@@ -155,7 +156,6 @@ namespace Simon
             GetVoicesButton.TabIndex = 1;
             GetVoicesButton.Theme = DataJuggler.Win.Controls.Enumerations.ThemeEnum.Dark;
             GetVoicesButton.UseMnemonic = true;
-            GetVoicesButton.Visible = false;
             GetVoicesButton.Click += GetVoicesButton_Click;
             // 
             // SpeakButton
@@ -225,7 +225,6 @@ namespace Simon
             WriteVoicesButton.TabIndex = 5;
             WriteVoicesButton.Theme = DataJuggler.Win.Controls.Enumerations.ThemeEnum.Dark;
             WriteVoicesButton.UseMnemonic = true;
-            WriteVoicesButton.Visible = false;
             WriteVoicesButton.Click += WriteVoicesButton_Click;
             // 
             // OutputFileControl
@@ -778,11 +777,10 @@ namespace Simon
             ((System.ComponentModel.ISupportInitialize)YouTubeButton).EndInit();
             ResumeLayout(false);
         }
-
-        #endregion
         #endregion
 
-        private DataJuggler.Win.Controls.LabelCheckBoxControl DragonCheckBox;
+        #endregion
+
     }
     #endregion
 

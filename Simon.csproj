@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <TargetFramework>net11.0-windows7.0</TargetFramework>
     <Nullable>disable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -14,11 +14,11 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <NoWarn>1701;1702;IDE0090;IDE0066;IDE0059;IDE0059;IDE0017;CA1507;IDE0300;IDE0028;NETSDK1206;WFO1000;</NoWarn>
+    <NoWarn>1701;1702;IDE0090;IDE0066;IDE0059;IDE0059;IDE0017;CA1507;IDE0300;IDE0028;NETSDK1206;WFO1000;WFO3002;</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <NoWarn>1701;1702;IDE0090;IDE0066;IDE0059;IDE0059;IDE0017;CA1507;IDE0300;IDE0028;NETSDK1206;WFO1000;</NoWarn>
+    <NoWarn>1701;1702;IDE0090;IDE0066;IDE0059;IDE0059;IDE0017;CA1507;IDE0300;IDE0028;NETSDK1206;WFO1000;WFO3002;</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -35,10 +35,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="DataJuggler.Excelerate" Version="10.0.16" />
-    <PackageReference Include="DataJuggler.Win.Controls" Version="10.0.0" />
-    <PackageReference Include="Microsoft.CognitiveServices.Speech" Version="1.50.0" />
-    <PackageReference Include="NAudio" Version="2.3.0" />
+    <PackageReference Include="DataJuggler.Excelerate" Version="10.1.0" />
+    <PackageReference Include="DataJuggler.Win.Controls" Version="10.0.2" />
+    <PackageReference Include="Microsoft.CognitiveServices.Speech" Version="1.53.0" />
+    <PackageReference Include="NAudio" Version="3.3.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -58,6 +58,7 @@
 
   <ItemGroup>
     <ProjectReference Include="DataJuggler.Speech\DataJuggler.Speech.csproj" />
+    <ProjectReference Include="Data\DataAccessComponent\DataAccessComponent.csproj" />
     <ProjectReference Include="Data\ObjectLibrary\ObjectLibrary.csproj" />
   </ItemGroup>
 
